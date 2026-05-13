@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linyax - Linux Distribution in JavaScript</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🐧 Linyax OS</h1>
+            <p>JavaScript & HTML Only Linux Distribution</p>
+            <div class="system-info">
+                <span id="hostname">linyax</span>
+                <span id="kernel">Kernel: JS v1.0.0</span>
+                <span id="uptime">Uptime: 0s</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="terminal-section">
+                <div class="terminal-header">
+                    <span>Terminal</span>
+                    <div class="terminal-buttons">
+                        <button id="clearBtn" class="btn-terminal">Clear</button>
+                        <button id="saveBtn" class="btn-terminal">Save State</button>
+                        <button id="loadBtn" class="btn-terminal">Load State</button>
+                    </div>
+                </div>
+                <div class="terminal" id="terminal">
+                    <div class="welcome-text">
+                        <pre>
+╔═══════════════════════════════════════╗
+║     Linyax - Linux in JavaScript      ║
+║      Version 1.0.0 (Phantom OS)      ║
+╚═══════════════════════════════════════╝
+
+Type 'help' for available commands.
+Type 'lsdev' to see virtual hardware.
+Type 'neofetch' to see system info.
+                        </pre>
+                    </div>
+                    <div class="terminal-output" id="terminalOutput"></div>
+                </div>
+                <div class="terminal-input">
+                    <span class="prompt" id="prompt">root@linyax:~# </span>
+                    <input type="text" id="commandInput" class="command-input" autofocus>
+                </div>
+            </div>
+
+            <div class="stats-section">
+                <div class="stat-card">
+                    <h3>🎮 Virtual CPU</h3>
+                    <div class="stat-content">
+                        <p>Cores: <span id="cpuCores">1</span></p>
+                        <p>Usage: <span id="cpuUsage">0</span>%</p>
+                        <div class="progress-bar">
+                            <div class="progress" id="cpuProgress" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>💾 Virtual Memory</h3>
+                    <div class="stat-content">
+                        <p>Total: <span id="memTotal">512</span> MB</p>
+                        <p>Used: <span id="memUsed">0</span> MB</p>
+                        <div class="progress-bar">
+                            <div class="progress" id="memProgress" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>💿 Virtual Storage</h3>
+                    <div class="stat-content">
+                        <p>Total: <span id="storageTotal">1</span> GB</p>
+                        <p>Used: <span id="storageUsed">0</span> MB</p>
+                        <div class="progress-bar">
+                            <div class="progress" id="storageProgress" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <h3>🖥️ Virtual GPU</h3>
+                    <div class="stat-content">
+                        <p>VRAM: <span id="gpuVram">128</span> MB</p>
+                        <p>Load: <span id="gpuLoad">0</span>%</p>
+                        <div class="progress-bar">
+                            <div class="progress" id="gpuProgress" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <small>© 2026 Linyax Project | JavaScript Linux Distribution | Data persists using IndexedDB</small>
+        </div>
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="vfs.js"></script>
+    <script src="vm.js"></script>
+    <script src="network.js"></script>
+    <script src="shell.js"></script>
+    <script src="terminal-client.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
